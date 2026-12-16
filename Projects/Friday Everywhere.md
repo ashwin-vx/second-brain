@@ -18,7 +18,7 @@ Gateway host, inference host, and memory store must all be Australia-hosted. Thi
 - Memory: self-hosted **Honcho** (Docker Compose + Postgres/pgvector + Redis), **Ollama** local LLM (qwen2.5:7b-instruct) — both on this laptop (RTX 5080, 16GB) for now, maybe migrate to the 4050 box later.
 - Two repos planned:
   - `friday-mem` — the Honcho/Ollama server stack, lives only on the host machine, under **ash-vectorx**.
-  - A second (not started) repo for SOUL.md/config/skills so personality syncs to every client machine.
+  - Identity repo — **DONE** (2026-12-16): [[Friday]] / https://github.com/ashwin-vx/friday, under **ashwin-vx**. Contains `SOUL.md`, symlinked into `~/.hermes/SOUL.md` on this machine. Skills/config beyond SOUL.md not yet added — still just the identity file.
 - Planned `/model` switcher: Claude default, "private" mode = local Ollama, same personality either way. Private mode disables web/browser/x_search/image_gen/video_gen.
 - WhatsApp = another Hermes gateway client, needs an always-on host.
 - Claude.ai project import deferred until Honcho is live (then import targeted: ISO compliance, AskGenie2, book — not a full dump).

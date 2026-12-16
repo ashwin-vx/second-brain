@@ -18,6 +18,7 @@ Rule of thumb: if it's not obviously a Project or Area, it starts in Inbox or Id
 
 ## Areas
 - [[00 Home|Writing — Trilogy Vault]] — science-fantasy trilogy (story bible, characters, outline, worldbuilding)
+- [[Friday]] — who Friday is: personality/identity, points to the friday-soul repo
 
 ## Ideas
 <!-- links to Ideas/*.md go here -->
