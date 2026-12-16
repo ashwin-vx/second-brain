@@ -17,7 +17,7 @@ Rule of thumb: if it's not obviously a Project or Area, it starts in Inbox or Id
 - [[Friday Everywhere]] — personal Honcho/Ollama memory + remote gateway project
 
 ## Areas
-<!-- links to Areas/*.md go here -->
+- [[00 Home|Writing — Trilogy Vault]] — science-fantasy trilogy (story bible, characters, outline, worldbuilding)
 
 ## Ideas
 <!-- links to Ideas/*.md go here -->
