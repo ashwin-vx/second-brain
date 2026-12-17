@@ -10,6 +10,7 @@ Personal project. Hard requirement: zero crossover with CulturalPulse — no sha
 1. Make Friday reachable from anywhere (not just this Omarchy desktop) via an always-on Hermes gateway on cloud infra, with the desktop app and other devices connecting as a registered remote gateway.
 2. Eventually run inference on own infrastructure via Ollama/an open model, separate from the gateway host.
 3. Add a self-hosted "learning" memory store (long-term + short-term recall) — semantic, not just flat MEMORY.md/USER.md files.
+4. Reminders and proactive push notifications via WhatsApp: both explicit ("remind me about X at 3pm", via the `cronjob` tool) and proactive/autonomous (Friday noticing things worth surfacing unprompted, e.g. a stalled project or upcoming deadline, and pinging without being asked).
 
 ## Hard constraint: AU data residency
 Gateway host, inference host, and memory store must all be Australia-hosted. This ruled out several otherwise-obvious options (see below).
@@ -25,9 +26,10 @@ Gateway host, inference host, and memory store must all be Australia-hosted. Thi
   - `friday-mem` — the Honcho/Ollama server stack, lives only on the host machine, under **ash-vectorx**.
   - Identity repo — **DONE** (2026-12-16): [[Friday]] / https://github.com/ashwin-vx/friday, under **ashwin-vx**. Contains `SOUL.md`, symlinked into `~/.hermes/SOUL.md` on this machine. Skills/config beyond SOUL.md not yet added — still just the identity file.
 - Planned `/model` switcher: Claude default, "private" mode = local Ollama, same personality either way. Private mode disables web/browser/x_search/image_gen/video_gen.
-- WhatsApp = another Hermes gateway client, needs an always-on host (Machine 3 solves this).
+- WhatsApp = another Hermes gateway client, needs an always-on host (Machine 3 solves this). **This is now also the delivery channel for reminders/push notifications** — cron jobs need `deliver` set to a gateway-connected platform (WhatsApp here) to actually reach the user; cron jobs run from a plain CLI session are local-only and won't deliver anywhere without this.
 - Claude.ai project import deferred until Honcho is live (then import targeted: ISO compliance, AskGenie2, book — not a full dump).
 - Architecture note: once Machine 3 is live, this laptop (and Machine 1/2) become thin clients connecting to it as a remote gateway (Settings → Gateways → Remote gateway) rather than running Hermes in-process. Conversation history/memory/sessions move to Machine 3. If Machine 3 is down, Friday is unreachable from anywhere — tradeoff of centralizing for cross-device continuity.
+- Reminders/proactive notifications design (2026-12-18): explicit reminders use the `cronjob` tool (duration/`"every monday 9am"`/5-field cron/ISO timestamp schedules), delivered to WhatsApp once Machine 3's gateway has WhatsApp connected. Proactive/autonomous surfacing (Friday noticing something worth flagging without being asked) needs a scheduled job that reviews state (open project notes, overdue "to resume" items, etc.) and only messages when something's actually worth surfacing — not built yet, design TBD once the gateway + WhatsApp connection exist to test against.
 
 ## Gateway hosting research (AU options)
 - **Vultr** — Sydney region, ~US$20/mo for 2 vCPU/4GB (vc2-2c-4gb). Best community-guide support.
@@ -50,6 +52,8 @@ Checked RetainDB, Honcho, Mem0 (Supermemory/OpenViking/Holographic not checked i
 2. Wipe Machine 3, install Omarchy (user physically present, walk through USB-installer steps live).
 3. Once Omarchy's up on Machine 3: fix git identity for `~/VectorX/friday-mem` (there, not this laptop), install Ollama, write docker-compose.yml / Honcho config / README, create the GitHub repo under ash-vectorx, push.
 4. Set up Hermes gateway on Machine 3, register it as a remote gateway from this laptop/other devices.
+5. Connect WhatsApp to the Machine 3 gateway (needed for reminder/notification delivery — see WhatsApp note above).
+6. Build the proactive/autonomous notification logic (design TBD, see above).
 
 ---
 Migrated from ~/.hermes/notes/friday_everywhere_session_state.md. See [[Home]].
