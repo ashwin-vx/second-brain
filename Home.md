@@ -16,6 +16,7 @@ Rule of thumb: if it's not obviously a Project or Area, it starts in Inbox or Id
 - [[AskGenie2]] — name/culture matching SaaS, AWS Marketplace redesign
 - [[Friday Everywhere]] — personal Honcho/Ollama memory + remote gateway project
 - [[Procure AI]] — CulturalPulse team project: AI-assisted RFP drafting + vendor assessment from procurement history (my task slice only)
+- [[Neolearn]] — VectorX team project: AI-powered education platform, reduces teacher admin burden
 
 ## Areas
 - [[00 Home|Writing — Trilogy Vault]] — science-fantasy trilogy (story bible, characters, outline, worldbuilding)
