@@ -15,13 +15,19 @@ Personal project. Hard requirement: zero crossover with CulturalPulse — no sha
 Gateway host, inference host, and memory store must all be Australia-hosted. This ruled out several otherwise-obvious options (see below).
 
 ## Decisions made so far
-- Memory: self-hosted **Honcho** (Docker Compose + Postgres/pgvector + Redis), **Ollama** local LLM (qwen2.5:7b-instruct) — both on this laptop (RTX 5080, 16GB) for now, maybe migrate to the 4050 box later.
+- **Hardware placement decided (2026-12-17 or so):** homelab has 3 Windows machines.
+  - Machine 1 (i7/16GB/RTX 4050, laptop) — stays Windows. Office + light CapCut editing. No build needed.
+  - Machine 2 (i9-12900H/32GB/RTX 3080 Ti 16GB, laptop) — deferred. Will wipe to Linux later as overflow/second node once Machine 3 is proven.
+  - **Machine 3 (i9-9900KF/32GB/RTX 3080 Ti 12GB, desktop) — THE BUILD.** Wipe to Omarchy (same Hyprland/Arch setup as this machine, for consistency). Becomes the 24/7 host for: Hermes gateway (always-on, reachable from any device), Honcho memory server, Ollama. Desktop form factor chosen deliberately over the laptops for 24/7 reliability (no battery/sleep/thermal issues under sustained load).
+  - Status as of last check: user backing up Machine 3 before wipe. Physically accessible, walking through USB-installer steps live.
+- Memory: self-hosted **Honcho** (Docker Compose + Postgres/pgvector + Redis), **Ollama** local LLM (qwen2.5:7b-instruct) — now targeted at Machine 3 (the new desktop host) instead of this laptop.
 - Two repos planned:
   - `friday-mem` — the Honcho/Ollama server stack, lives only on the host machine, under **ash-vectorx**.
   - Identity repo — **DONE** (2026-12-16): [[Friday]] / https://github.com/ashwin-vx/friday, under **ashwin-vx**. Contains `SOUL.md`, symlinked into `~/.hermes/SOUL.md` on this machine. Skills/config beyond SOUL.md not yet added — still just the identity file.
 - Planned `/model` switcher: Claude default, "private" mode = local Ollama, same personality either way. Private mode disables web/browser/x_search/image_gen/video_gen.
-- WhatsApp = another Hermes gateway client, needs an always-on host.
+- WhatsApp = another Hermes gateway client, needs an always-on host (Machine 3 solves this).
 - Claude.ai project import deferred until Honcho is live (then import targeted: ISO compliance, AskGenie2, book — not a full dump).
+- Architecture note: once Machine 3 is live, this laptop (and Machine 1/2) become thin clients connecting to it as a remote gateway (Settings → Gateways → Remote gateway) rather than running Hermes in-process. Conversation history/memory/sessions move to Machine 3. If Machine 3 is down, Friday is unreachable from anywhere — tradeoff of centralizing for cross-device continuity.
 
 ## Gateway hosting research (AU options)
 - **Vultr** — Sydney region, ~US$20/mo for 2 vCPU/4GB (vc2-2c-4gb). Best community-guide support.
@@ -37,11 +43,13 @@ Checked RetainDB, Honcho, Mem0 (Supermemory/OpenViking/Holographic not checked i
 - No GitHub remote URL yet.
 - Ollama not installed.
 - Docker installed and healthy (v29.7.2).
+- All of the above is still on THIS laptop — none of it has moved to Machine 3 yet, Machine 3 isn't wiped/installed yet.
 
 ## To resume
-1. Fix git identity for `~/VectorX/friday-mem`.
-2. Install Ollama locally.
-3. Write docker-compose.yml / Honcho config / README, create the GitHub repo under ash-vectorx, push.
+1. Confirm Machine 3 backup complete (in progress as of last check).
+2. Wipe Machine 3, install Omarchy (user physically present, walk through USB-installer steps live).
+3. Once Omarchy's up on Machine 3: fix git identity for `~/VectorX/friday-mem` (there, not this laptop), install Ollama, write docker-compose.yml / Honcho config / README, create the GitHub repo under ash-vectorx, push.
+4. Set up Hermes gateway on Machine 3, register it as a remote gateway from this laptop/other devices.
 
 ---
 Migrated from ~/.hermes/notes/friday_everywhere_session_state.md. See [[Home]].
